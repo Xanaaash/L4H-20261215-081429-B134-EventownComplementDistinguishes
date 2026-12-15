@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "542bb46d26a2dc749b559a05e058131701c9f13732505452e907689c15dd6867",
-      "source": {
-        "revision": "de02ab0d0c9b59bc5830309ea6949714ebc31260",
-        "path": "README.md",
-        "sha256": "3ed235d0485a0bb1f30e8ebe4bf0b6d2d27d89e0d6a2832d1a2c80e8a073d472",
-        "authors": [
-          "Abisek Dewan"
-        ],
-        "locator": "Section 2, complement of a minimal distinguishing set, page 2",
-        "prior_credit": "Berlekamp and Graver proved the Eventown theorem. Dewan gives the short combinatorial argument checked here."
-      },
       "reading": {
         "en": {
           "statement": "Let $\\mathcal F$ be an Eventown family and let $S$ be an inclusion-minimal set such that intersection with $S$ distinguishes all members. Then intersection with the complement of $S$ also distinguishes all members.",
@@ -35,7 +23,43 @@
           "title": "Eventown 集合族的互补区分集",
           "value": "此结构引理给出两个不交坐标集，每一个都能确定集合族的成员。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The family may be empty or a singleton. In those cases an empty distinguishing set is permitted.",
+        "correspondence": {
+          "conclusion": "A second trace map on the complement is also injective on the family.",
+          "correspondence": "The target isolates Dewan's statement for each inclusion-minimal distinguishing set. If a smaller subset distinguished the family, a single deletion containing that subset would distinguish it by monotonicity. Both clause fragments now occur literally in the target.",
+          "definitions": "A trace is a finite-set intersection. Equality of traces implies equality of the two family members.",
+          "hypotheses": "Every pair of family members has even intersection cardinality, including a repeated member. Two different members have different traces on the chosen set. Removing any element of that set loses this distinguishing property.",
+          "reviewer": "site-review-LJpgSA1y6wl0VVdB3e4CQFQfDqt7l_KybetdmdKSIJ8",
+          "scope": "All finite ground-set sizes are quantified, and families consist of distinct subsets.",
+          "source_statement": "Since [n] distinguishes F, we may choose an inclusion-minimal set S ⊆ [n] that distinguishes F. We claim that T = [n] \\ S also distinguishes F."
+        },
+        "dependencies": "Mathlib finite sets, intersection cardinality and parity.",
+        "domains": "Natural numbers, finite sets of vertices and finite families of subsets.",
+        "evidence": {
+          "audit_sha256": "f0f6022f1789095220b6e95409a8d206f4f4aa8c61b6023292ff35d9b7c6324c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5bc92e9c82b950207ea496c6928a340a2b491a98b9f3eda02449815b85ba359a"
+        },
+        "nonvacuity": "The empty family and families of unions of disjoint pairs satisfy the stated hypotheses.",
+        "preparer": "site-publication-de02ab0d0c9b59bc5830309ea6949714ebc31260",
+        "reviewer": "site-review-LJpgSA1y6wl0VVdB3e4CQFQfDqt7l_KybetdmdKSIJ8",
+        "source_sha256": "3ed235d0485a0bb1f30e8ebe4bf0b6d2d27d89e0d6a2832d1a2c80e8a073d472",
+        "target_digest": "542bb46d26a2dc749b559a05e058131701c9f13732505452e907689c15dd6867"
+      },
+      "source": {
+        "authors": [
+          "Abisek Dewan"
+        ],
+        "locator": "Section 2, complement of a minimal distinguishing set, page 2",
+        "path": "README.md",
+        "prior_credit": "Berlekamp and Graver proved the Eventown theorem. Dewan gives the short combinatorial argument checked here.",
+        "revision": "de02ab0d0c9b59bc5830309ea6949714ebc31260",
+        "sha256": "3ed235d0485a0bb1f30e8ebe4bf0b6d2d27d89e0d6a2832d1a2c80e8a073d472"
+      },
+      "state": "ready",
+      "target_digest": "542bb46d26a2dc749b559a05e058131701c9f13732505452e907689c15dd6867"
     }
   }
 }
