@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "an inclusion-minimal set S ⊆ [n] that distinguishes F",
+      "id": "minimality",
+      "lean_fragment": "distinguishesEventown F S →\n    (∀ x ∈ S, ¬ distinguishesEventown F (S.erase x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "also distinguishes F",
+      "id": "complement",
+      "lean_fragment": "distinguishesEventown F Sᶜ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-de02ab0d0c9b59bc5830309ea6949714ebc31260",
+  "reading": {
+    "en": {
+      "contribution": "The structural claim gives two disjoint sets of coordinates, either of which determines the family member.",
+      "credit": "Abisek Dewan gives a direct combinatorial proof in the cited edition, building on an earlier result about disjoint coordinate sets by Banerjee and Dewan.",
+      "motivation": "Even intersections strongly restrict set families.",
+      "statement": "Let $\\mathcal F$ be an Eventown family and let $S$ be an inclusion-minimal set such that intersection with $S$ distinguishes all members. Then intersection with the complement of $S$ also distinguishes all members.",
+      "title": "Complementary distinguishing sets for Eventown"
+    },
+    "zh": {
+      "contribution": "此结构引理给出两个不交坐标集，每一个都能确定集合族的成员。",
+      "credit": "Abisek Dewan 在所引版本中给出了直接组合证明。论证受到 Banerjee 与 Dewan 关于不交坐标集的结果启发。",
+      "motivation": "交集大小为偶数的条件会显著限制集合族的规模。",
+      "statement": "设 $\\mathcal F$ 为 Eventown 集合族，$S$ 是能以交集区分全体成员的包含极小集合。用 $S$ 的补集取交也能区分全体成员。",
+      "title": "Eventown 集合族的互补区分集"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-081429-B134-EventownComplementDistinguishes",
+  "review_scope": {
+    "boundary_cases": "The family may be empty or a singleton. In those cases an empty distinguishing set is permitted.",
+    "correspondence": {
+      "conclusion": "A second trace map on the complement is also injective on the family.",
+      "correspondence": "The target isolates Dewan's statement for each inclusion-minimal distinguishing set. If a smaller subset distinguished the family, a single deletion containing that subset would distinguish it by monotonicity. Both clause fragments now occur literally in the target.",
+      "definitions": "A trace is a finite-set intersection. Equality of traces implies equality of the two family members.",
+      "hypotheses": "Every pair of family members has even intersection cardinality, including a repeated member. Two different members have different traces on the chosen set. Removing any element of that set loses this distinguishing property.",
+      "reviewer": "site-review-LJpgSA1y6wl0VVdB3e4CQFQfDqt7l_KybetdmdKSIJ8",
+      "scope": "All finite ground-set sizes are quantified, and families consist of distinct subsets.",
+      "source_statement": "Since [n] distinguishes F, we may choose an inclusion-minimal set S ⊆ [n] that distinguishes F. We claim that T = [n] \\ S also distinguishes F."
+    },
+    "dependencies": "Mathlib finite sets, intersection cardinality and parity.",
+    "domains": "Natural numbers, finite sets of vertices and finite families of subsets.",
+    "nonvacuity": "The empty family and families of unions of disjoint pairs satisfy the stated hypotheses.",
+    "preparer": "site-publication-de02ab0d0c9b59bc5830309ea6949714ebc31260",
+    "reviewer": "site-review-LJpgSA1y6wl0VVdB3e4CQFQfDqt7l_KybetdmdKSIJ8",
+    "source_sha256": "3ed235d0485a0bb1f30e8ebe4bf0b6d2d27d89e0d6a2832d1a2c80e8a073d472",
+    "target_digest": "542bb46d26a2dc749b559a05e058131701c9f13732505452e907689c15dd6867"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abisek Dewan"
+    ],
+    "locator": "Section 2, complement of a minimal distinguishing set, page 2",
+    "path": "README.md",
+    "prior_credit": "Berlekamp and Graver proved the Eventown theorem. Dewan gives the short combinatorial argument checked here.",
+    "revision": "de02ab0d0c9b59bc5830309ea6949714ebc31260",
+    "sha256": "3ed235d0485a0bb1f30e8ebe4bf0b6d2d27d89e0d6a2832d1a2c80e8a073d472"
+  },
+  "source_digest": "3ed235d0485a0bb1f30e8ebe4bf0b6d2d27d89e0d6a2832d1a2c80e8a073d472",
+  "sources": {
+    "README.md": {
+      "sha256": "3ed235d0485a0bb1f30e8ebe4bf0b6d2d27d89e0d6a2832d1a2c80e8a073d472"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef eventownFamily {n : ℕ} (F : Finset (Finset (Fin n))) : Prop :=\n  ∀ A ∈ F, ∀ B ∈ F, Even (A ∩ B).card\n\ndef distinguishesEventown {n : ℕ} (F : Finset (Finset (Fin n))) (S : Finset (Fin n)) : Prop :=\n  ∀ A ∈ F, ∀ B ∈ F, A ∩ S = B ∩ S → A = B\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (F : Finset (Finset (Fin n))) (S : Finset (Fin n)),\n    eventownFamily F → distinguishesEventown F S →\n    (∀ x ∈ S, ¬ distinguishesEventown F (S.erase x)) →\n    distinguishesEventown F Sᶜ\n",
+    "state": "preparing",
+    "target_digest": "542bb46d26a2dc749b559a05e058131701c9f13732505452e907689c15dd6867"
+  },
+  "target_id": "proposition"
+}

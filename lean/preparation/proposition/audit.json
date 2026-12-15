@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For the empty or a singleton family the empty set distinguishes. A nonempty choice would fail the deletion test.",
+      "clause": "minimality",
+      "conclusion": "The antecedent requires inclusion minimality. If a smaller subset worked, deleting an element outside it would still distinguish.",
+      "definitions": "Trace equality is equality of intersections with the chosen coordinate set. Distinguishing means injectivity on the family.",
+      "dependencies": "Monotonicity follows by intersecting equal traces once more with any smaller distinguishing set.",
+      "hypotheses": "Every pair including equal members has even intersection size. The chosen set distinguishes, and erasing each of its elements breaks injectivity.",
+      "nonvacuity": "On two points use the empty and full sets as the family. Either singleton coordinate set distinguishes minimally.",
+      "quantifiers": "All ground sizes, finite families and choices of the distinguishing subset are universally quantified.",
+      "scope_and_credit": "Page two defines inclusion minimality by all proper subsets. The Lean single deletion formulation is equivalent for the selected set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero every family contains at most one member, so the complementary map is injective even on the empty set.",
+      "clause": "complement",
+      "conclusion": "Every member meets this difference evenly. Agreement off one chosen point of the difference forces agreement there too, contradicting minimality.",
+      "definitions": "Complementation in Fin n gives exactly the ground points left outside the chosen set.",
+      "dependencies": "The parity calculation adds two even intersection counts and subtracts twice the triple intersection count.",
+      "hypotheses": "If two distinct members collide on that complement, their nonempty symmetric difference lies entirely in the chosen set.",
+      "nonvacuity": "For two disjoint pairs and all their unions, choosing one point per pair leaves two other distinguishing coordinates.",
+      "quantifiers": "The conclusion holds for the complement of each admissible choice of the trace set at each size.",
+      "scope_and_credit": "The argument on page two works with the original family and requires no closure under binary addition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5bc92e9c82b950207ea496c6928a340a2b491a98b9f3eda02449815b85ba359a",
+  "repository": "lean4human/L4H-20261215-081429-B134-EventownComplementDistinguishes",
+  "reviewer_operation": "site-review-LJpgSA1y6wl0VVdB3e4CQFQfDqt7l_KybetdmdKSIJ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The section two proof starts with any inclusion-minimal distinguishing subset of the finite ground set. Intersecting an equality on a larger trace with a smaller trace shows that distinguishing is upward closed. Thus the deletion failures encode exactly the given minimality. Complementation is relative to the same finite universe.",
+  "source_digest": "3ed235d0485a0bb1f30e8ebe4bf0b6d2d27d89e0d6a2832d1a2c80e8a073d472",
+  "target_id": "proposition"
+}
