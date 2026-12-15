@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-081429-B134-EventownComplementDistinguishes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "542bb46d26a2dc749b559a05e058131701c9f13732505452e907689c15dd6867",
+      "source": {
+        "revision": "de02ab0d0c9b59bc5830309ea6949714ebc31260",
+        "path": "README.md",
+        "sha256": "3ed235d0485a0bb1f30e8ebe4bf0b6d2d27d89e0d6a2832d1a2c80e8a073d472",
+        "authors": [
+          "Abisek Dewan"
+        ],
+        "locator": "Section 2, complement of a minimal distinguishing set, page 2",
+        "prior_credit": "Berlekamp and Graver proved the Eventown theorem. Dewan gives the short combinatorial argument checked here."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal F$ be an Eventown family and let $S$ be an inclusion-minimal set such that intersection with $S$ distinguishes all members. Then intersection with the complement of $S$ also distinguishes all members.",
+          "title": "Complementary distinguishing sets for Eventown",
+          "value": "The structural claim gives two disjoint sets of coordinates, either of which determines the family member."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal F$ 为 Eventown 集合族，$S$ 是能以交集区分全体成员的包含极小集合。用 $S$ 的补集取交也能区分全体成员。",
+          "title": "Eventown 集合族的互补区分集",
+          "value": "此结构引理给出两个不交坐标集，每一个都能确定集合族的成员。"
+        }
+      }
+    }
+  }
 }
